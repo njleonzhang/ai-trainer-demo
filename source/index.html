@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAA 教学助手 — C语言实训</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="app-header">
+    <h1>🤖 TAA 教学助手</h1>
+    <span>C 语言实训平台</span>
+    <span id="header-user"></span>
+  </header>
+
+  <main id="dashboard">
+    <section id="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-completed">0</div>
+        <div class="stat-label">已完成</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-inprogress">0</div>
+        <div class="stat-label">进行中</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-pending">6</div>
+        <div class="stat-label">待完成</div>
+      </div>
+      <div class="stat-card wide">
+        <div class="stat-label">学习进度</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <div class="progress-text" id="progress-text">0%</div>
+      </div>
+    </section>
+
+    <section id="task-grid">
+      <h2>📋 实训题目</h2>
+      <div id="task-cards"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/task-list.js"></script>
+</body>
+</html>

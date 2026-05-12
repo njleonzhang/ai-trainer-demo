@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAA 教学助手 — 登录</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="login-page">
+    <div class="login-card">
+      <h1>🤖 TAA 教学助手</h1>
+      <p class="login-subtitle">C 语言实训平台</p>
+      <form id="login-form">
+        <label for="login-username">用户名</label>
+        <input type="text" id="login-username" value="张三" required>
+        <label for="login-password">密码</label>
+        <input type="password" id="login-password" value="123456" required>
+        <p id="login-error" style="display:none; color: var(--error); font-size: 12px; margin-bottom: 12px;">用户名或密码错误</p>
+        <button type="submit">登 录</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    const VALID_USERS = {
+      '张三': '123456',
+      'admin': 'admin123',
+      '测试': 'test'
+    };
+
+    const form = document.getElementById('login-form');
+    const errorEl = document.getElementById('login-error');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      if (VALID_USERS[username] && VALID_USERS[username] === password) {
+        errorEl.style.display = 'none';
+        localStorage.setItem('taa_username', username);
+        window.location.href = 'index.html';
+      } else {
+        errorEl.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
